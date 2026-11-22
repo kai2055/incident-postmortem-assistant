@@ -1,0 +1,60 @@
+{
+  "run_metadata": {
+    "timestamp": "2026-11-22T00:21:21.606110+00:00",
+    "suite": "data/eval/query_suite.json",
+    "thresholds_swept": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "total_runs": 7
+  },
+  "sweep_results": [
+    {
+      "threshold": 0.2,
+      "hit_rate": 0.28125,
+      "mrr": 0.28125,
+      "decline_rate": 1.0
+    },
+    {
+      "threshold": 0.25,
+      "hit_rate": 0.625,
+      "mrr": 0.625,
+      "decline_rate": 0.75
+    },
+    {
+      "threshold": 0.3,
+      "hit_rate": 1.0,
+      "mrr": 0.9177083333333333,
+      "decline_rate": 0.5
+    },
+    {
+      "threshold": 0.35,
+      "hit_rate": 1.0,
+      "mrr": 0.9177083333333333,
+      "decline_rate": 0.25
+    },
+    {
+      "threshold": 0.4,
+      "hit_rate": 1.0,
+      "mrr": 0.9177083333333333,
+      "decline_rate": 0.25
+    },
+    {
+      "threshold": 0.45,
+      "hit_rate": 1.0,
+      "mrr": 0.9177083333333333,
+      "decline_rate": 0.25
+    },
+    {
+      "threshold": 0.5,
+      "hit_rate": 1.0,
+      "mrr": 0.9177083333333333,
+      "decline_rate": 0.0
+    }
+  ]
+}
