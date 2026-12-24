@@ -46,8 +46,8 @@ def embed_text(text: str, prefix: str) -> list[float]:
 
 
 def _embed_ollama(text: str, prefix: str) -> list[float]:
-    data = ollama.embeddings(model=EMBED_MODEL, prompt=f"{prefix}{text}")
-    return data["embedding"]
+    data = ollama.embed(model=EMBED_MODEL, input=f"{prefix}{text}")
+    return data["embeddings"][0]
 
 
 def _embed_gemini(text: str, prefix: str) -> list[float]:
