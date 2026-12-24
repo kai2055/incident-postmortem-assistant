@@ -3,6 +3,7 @@
 # Requires: Ollama running (embeddings) + LLM_PROVIDER=openrouter in .env (fast generation)
 
 import os
+
 import streamlit as st
 from dotenv import load_dotenv
 
