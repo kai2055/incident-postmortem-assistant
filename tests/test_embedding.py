@@ -4,7 +4,7 @@ from unittest.mock import patch
 import pytest
 
 from src.chunking import chunk_documents
-from src.embedding import embed_chunks, embed_text, retrieve
+from src.embedding import EMBED_MODEL, _embed_ollama, embed_chunks, embed_text, retrieve
 from src.ingestion import load_documents
 
 
@@ -86,3 +86,13 @@ def test_retrieve_filters_by_threshold():
     assert len(results) == 1
     assert results[0]["id"] == "a"
         
+
+
+def test_embed_ollama_uses_embed_api():
+    """_embed_ollama calls ollama.embed (not the deprecated embeddings) and returns the first vector."""
+    with patch("src.embedding.ollama.embed") as mock_embed:
+        mock_embed.return_value = {"embeddings": [[0.1, 0.2, 0.3]]}
+        vector = _embed_ollama("servers crashed", "search_query:")
+
+    mock_embed.assert_called_once_with(model=EMBED_MODEL, input="search_query:servers crashed")
+    assert vector == [0.1, 0.2, 0.3]
